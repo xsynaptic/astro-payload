@@ -13,8 +13,8 @@ pnpm install      # install dependencies
 pnpm build        # check each package's publish shape (publint)
 pnpm test         # run all tests (vitest)
 pnpm test:e2e     # build each playground and check its output
-pnpm check        # report-only: prettier check, lint, type-check, knip, tests
-pnpm fix          # auto-fix: prettier write + eslint --fix, then type-check + knip
+pnpm check        # report-only: prettier check, lint, type-check, knip, fallow, tests
+pnpm fix          # auto-fix: prettier write + eslint --fix, then type-check, knip and fallow
 ```
 
 ## Releasing

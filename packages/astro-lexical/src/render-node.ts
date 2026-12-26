@@ -4,7 +4,6 @@ import type { Converters, LexicalBaseNode } from './types.ts';
 
 import { selectEntry } from './dispatch.ts';
 
-// Every alignment the element schema allows is already a CSS `text-align` keyword
 const textAlignValues = new Set(['center', 'end', 'justify', 'left', 'right', 'start']);
 
 // A table's format places the table itself, as upstream reads it

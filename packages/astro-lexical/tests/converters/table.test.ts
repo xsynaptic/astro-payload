@@ -109,7 +109,6 @@ describe('table', () => {
 	});
 
 	it('reads a null or zero span as a single cell, as upstream repairs it', async () => {
-		// eslint-disable-next-line unicorn/no-null -- Payload saves a cleared span as `null`
 		const { html, issues } = await renderCore([singleCellTable({ colSpan: null, rowSpan: 0 })]);
 
 		expect(issues).toEqual([]);

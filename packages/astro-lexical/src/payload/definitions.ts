@@ -22,11 +22,10 @@ export const payloadNodes = [
 	defineNode(PayloadRelationshipNodeSchema),
 ] as const;
 
-export type PayloadNodeType = (typeof payloadNodes)[number]['type'];
+type PayloadNodeType = (typeof payloadNodes)[number]['type'];
 
 export type PayloadRichTextDefinitions = RichTextDefinitions<'payload'>;
 
-// Payload keeps inline blocks in a list of their own, so a slug may be both and render differently in each
 export function definePayloadRichText<
 	const TNodes extends ReadonlyArray<LexicalNodeDefinition> = [],
 	const TBlocks extends ReadonlyArray<LexicalBlockDefinition> = [],

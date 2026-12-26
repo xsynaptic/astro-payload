@@ -1,4 +1,3 @@
-// Lexical text format bitmask values
 export const textFormat = {
 	bold: 1,
 	capitalize: 1024,

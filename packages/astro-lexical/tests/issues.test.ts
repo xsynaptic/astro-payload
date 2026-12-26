@@ -68,7 +68,11 @@ describe('createIssueReporter', () => {
 		report([invalid('upload'), invalid('upload'), unknown('upload')]);
 		report([unknown('mystery')]);
 
-		expect(warn).toHaveBeenCalledTimes(3);
+		expect(warn.mock.calls).toEqual([
+			[expect.stringContaining('node "upload" at root.children.2 failed validation')],
+			[expect.stringContaining('no definition for node "upload"')],
+			[expect.stringContaining('no definition for node "mystery"')],
+		]);
 	});
 
 	it('names every document that carries the same drift', () => {

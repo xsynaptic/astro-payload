@@ -102,7 +102,6 @@ const uncommitted = capture('git', [
 	...releasePaths,
 ]).stdout.trimEnd();
 
-// `changeset publish` packs from the working tree, so it must match what is committed
 if (uncommitted) exitWith(`Commit or stash these before releasing:\n${uncommitted}`);
 
 const hasChangesets = readdirSync('.changeset').some(

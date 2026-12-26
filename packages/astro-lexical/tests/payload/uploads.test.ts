@@ -133,7 +133,6 @@ describe('describeUpload', () => {
 	});
 
 	it('gives an image with no usable sizes no srcset or sizes attribute', () => {
-		// eslint-disable-next-line unicorn/no-null -- Payload nulls a size it could not generate
 		const skipped = { height: null, mimeType: null, url: null, width: null };
 		const upload = describeUpload({ ...photo, sizes: { card: skipped } });
 
@@ -165,7 +164,6 @@ describe('describeUpload', () => {
 
 	it('names a file with no filename by its url', () => {
 		const upload = describeUpload({
-			// eslint-disable-next-line unicorn/no-null -- Payload reads an unset upload field as `null`
 			filename: null,
 			id: 2,
 			mimeType: 'application/pdf',

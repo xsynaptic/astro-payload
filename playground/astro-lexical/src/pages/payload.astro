@@ -27,7 +27,6 @@ const converters = {
 
 const { data, issues } = parseRichText(richText, document);
 
-// The smoke build must render the document cleanly, so any issue fails it
 if (!data || issues.length > 0) throw new Error(`payload document: ${JSON.stringify(issues)}`);
 
 const config = {

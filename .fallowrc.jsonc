@@ -1,0 +1,69 @@
+{
+	"$schema": "./node_modules/fallow/schema.json",
+	// Out of Prettier's walk; the gate's parallel fallow jobs rewrite the cache while `prettier --check .` reads it
+	"cache": { "dir": "node_modules/.cache/fallow" },
+	"failOnParseError": true,
+	"rules": {
+		// Dead code and dependency hygiene belong to knip
+		"unused-file": "off",
+		"unused-export": "off",
+		"unused-type": "off",
+		"unused-enum-member": "off",
+		"unused-class-member": "off",
+		"unused-dependency": "off",
+		"unused-dev-dependency": "off",
+		"unused-optional-dependency": "off",
+		"unlisted-dependency": "off",
+		"unlisted-binary": "off",
+		"unresolved-import": "off",
+		"duplicate-export": "off",
+		"type-only-dependency": "off",
+		"test-only-dependency": "off",
+		"dev-dependency-in-production": "off",
+		"unused-dependency-override": "off",
+		"misconfigured-dependency-override": "off",
+		// Knip counts a test as a consumer, so only fallow sees an export that exists for its test alone
+		"test-only-export": "error",
+		"low-signal-test": "error",
+		// These default to warn, which never fails the gate
+		"re-export-cycle": "error",
+		"package-cycle": "error",
+		"code-duplication": "error",
+		"high-cognitive-complexity": "error",
+		"high-cyclomatic-complexity": "error",
+		"long-file": "error",
+		"stale-suppression": "error",
+		"missing-suppression-reason": "error",
+	},
+	"health": {
+		// ESLint scores neither cognitive complexity nor a template, so this is the one ceiling on either
+		"maxCognitive": 10,
+		// Zero disables CRAP, which fallow otherwise estimates from the module graph without coverage data
+		"maxCrap": 0,
+		"maxFileLines": 500,
+	},
+	"duplication": {
+		"minTokens": 40,
+	},
+	"boundaries": {
+		// First match wins, so the narrower zones come before `core`
+		"zones": [
+			{ "name": "tooling", "patterns": ["*.{ts,mjs}", "scripts/**", "packages/*/*.ts"] },
+			{ "name": "tests", "patterns": ["packages/*/tests/**"] },
+			{ "name": "safe-href", "patterns": ["packages/astro-lexical/src/safe-href.ts"] },
+			{ "name": "payload", "patterns": ["packages/astro-lexical/src/payload/**"] },
+			{ "name": "core", "patterns": ["packages/astro-lexical/src/**"] },
+			{ "name": "playground", "patterns": ["playground/**"] },
+		],
+		"coverage": { "requireAllFiles": true },
+		"rules": [
+			{ "from": "tooling", "allow": [] },
+			{ "from": "tests", "allow": ["core", "payload", "safe-href"] },
+			// Consumers outside Astro compile this file alone, so it imports no other module
+			{ "from": "safe-href", "allow": [] },
+			{ "from": "payload", "allow": ["core", "safe-href"] },
+			{ "from": "core", "allow": ["safe-href"] },
+			{ "from": "playground", "allow": ["core", "payload", "safe-href"] },
+		],
+	},
+}

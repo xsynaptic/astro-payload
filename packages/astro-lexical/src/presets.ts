@@ -18,7 +18,6 @@ import TableRowConverter from './converters/table-row.astro';
 import TableConverter from './converters/table.astro';
 import TextConverter from './converters/text.astro';
 
-// Exhaustive over the core nodes, so a node added to the list cannot ship without a converter
 export const coreConverters = {
 	autolink: LinkConverter,
 	code: CodeConverter,

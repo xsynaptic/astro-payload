@@ -3,7 +3,6 @@ import { toSafeHref } from '#safe-href.ts';
 import type { PayloadLinkNode, PayloadRelationshipNode } from './schemas.ts';
 import type { PayloadRichTextConfig } from './types.ts';
 
-// The resolver sees one shape whether or not Payload populated the target
 export interface InternalLinkTarget {
 	doc?: Record<string, unknown>;
 	id: number | string;
@@ -38,7 +37,7 @@ export async function resolveRelationshipHref(
 	return toSafeHref(href);
 }
 
-export function toInternalLinkTarget(
+function toInternalLinkTarget(
 	doc: PayloadLinkNode['fields']['doc'],
 ): InternalLinkTarget | undefined {
 	if (!doc) return undefined;

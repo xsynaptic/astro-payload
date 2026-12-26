@@ -2,11 +2,9 @@ import { z } from 'zod';
 
 import { tableCellHeader } from '#constants.ts';
 
-// Loose child node schema; avoids recursive Zod inference issues
-// Runtime validates shape; TypeScript types provide full recursion
+// Checks one level only, because a recursive Zod schema breaks type inference
 const LexicalChildNodeSchema = z.object({ type: z.string(), version: z.number() }).loose();
 
-// Common element node fields
 export const elementFields = {
 	children: z.array(LexicalChildNodeSchema).default([]),
 	direction: z.enum(['ltr', 'rtl']).nullable(),
@@ -68,7 +66,6 @@ export const LexicalListItemNodeSchema = z.object({
 	value: z.number().optional(),
 });
 
-// The upstream `@lexical/link` shape; Payload's own link nodes live in the Payload preset
 const linkFields = {
 	...elementFields,
 	rel: z.string().nullable().optional(),

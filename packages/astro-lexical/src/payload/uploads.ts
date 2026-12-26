@@ -62,7 +62,6 @@ function describeImage(
 
 	if (!srcset && sources.length === 0) return { img, sizes: undefined, sources };
 
-	// Capped at the intrinsic width, which the content column may well be wider than
 	const fallbackSizes = `(max-width: ${String(width)}px) 100vw, ${String(width)}px`;
 	// `auto` only applies to lazy images, which the converter always renders
 	const sizesAttribute = `auto, ${uploadSizes?.({ height, width }) ?? fallbackSizes}`;

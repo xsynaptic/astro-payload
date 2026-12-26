@@ -20,14 +20,12 @@ interface WalkContext {
 	schemas: NodeTable<z.ZodType>;
 }
 
-// The root carries no refinements, so `.extend` is safe here
 const editorStateSchema = z.object({
 	root: LexicalRootNodeSchema.extend({ children: walkerChildrenSchema }),
 });
 
 const nodeTypeSchema = z.looseObject({ type: z.string() });
 
-// Synchronous, so every node schema must be
 export function parseRichText<T extends RichTextDefinitions>(
 	definitions: T,
 	value: unknown,
@@ -51,7 +49,6 @@ export function parseRichText<T extends RichTextDefinitions>(
 
 	if (isEmptyDocument(children)) return { data: undefined, issues: context.issues };
 
-	// The brand is type only; this walk is what earns it
 	const data = { root: { ...root, children } } as unknown as ParsedEditorState<T>;
 
 	return { data, issues: context.issues };

@@ -69,7 +69,7 @@ describe('relative hrefs', () => {
 		'a relative href that passes resolves to the site it appears on',
 		(whitespace, tail) => {
 			const href = toSafeHref(`${whitespace}/${tail}`);
-			if (href === '#') return;
+			fc.pre(href !== '#');
 
 			expect(new URL(href, site).origin).toBe(site.origin);
 		},

@@ -27,7 +27,6 @@ type BlockFieldsSchema = z.ZodObject<
 	Record<string, z.ZodType> & { blockType: z.ZodLiteral<string> }
 >;
 
-// A tag declared beside the schema compiles even when the two disagree
 export function defineBlock<TSchema extends BlockFieldsSchema>(
 	schema: TSchema,
 ): LexicalBlockDefinition<LiteralOf<TSchema['shape']['blockType']>> {

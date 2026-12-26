@@ -8,7 +8,6 @@ import type {
 } from './definitions.ts';
 import type { NodeTable } from './dispatch.ts';
 
-// Any serialized node the dispatcher can meet; the parse has vouched for its shape by then
 export interface LexicalBaseNode {
 	[key: string]: unknown;
 	type: string;

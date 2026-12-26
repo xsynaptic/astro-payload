@@ -1,5 +1,5 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import type { ConverterMapShape } from '#definitions.ts';
 import type { InternalLinkTarget } from '#payload/links.ts';
@@ -13,13 +13,10 @@ import { PayloadUploadNodeSchema } from '#payload/schemas.ts';
 import { coreConverters } from '#presets.ts';
 import RenderNode from '#render-node.astro';
 import RichText from '#rich-text.astro';
-import { coreRichText, renderCore } from '#tests/render-test-utils.ts';
+import { coreRichText, element, renderCore } from '#tests/render-test-utils.ts';
 import ShikiCodeConverter from '#tests/test-converters/shiki-code.astro';
 
 import depthOne from './payload/fixtures/upload-relationship-depth-1.json' with { type: 'json' };
-
-// eslint-disable-next-line unicorn/no-null -- Lexical serializes an unset direction as `null`
-const element = { direction: null, format: '', indent: 0, version: 1 };
 
 function text(value: string) {
 	return { text: value, type: 'text', version: 1 };
@@ -245,7 +242,7 @@ describe('payload upload and relationship', () => {
 
 	it('wraps an image with a full-width size in another format in a picture', async () => {
 		const { value, ...node } = PayloadUploadNodeSchema.parse(image);
-		if (!value) throw new Error('fixture image is not populated');
+		assert(value, 'fixture image is not populated');
 		const withWebp = {
 			...node,
 			value: {
@@ -315,7 +312,6 @@ describe('payload upload and relationship', () => {
 	it('renders nothing for a target Payload populated as null', async () => {
 		const missing = [image, relationship].map((node) => ({
 			...node,
-			// eslint-disable-next-line unicorn/no-null -- Payload writes `null` for a deleted or unpublished target
 			value: null,
 		}));
 		const html = await renderRichText(missing);

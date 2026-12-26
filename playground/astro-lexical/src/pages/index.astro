@@ -8,7 +8,6 @@ import Layout from '#layouts/layout.astro';
 
 const { data, issues } = parseRichText(defineRichText(), document);
 
-// The smoke build must render the document cleanly, so any issue fails it
 if (!data || issues.length > 0) throw new Error(`core document: ${JSON.stringify(issues)}`);
 ---
 

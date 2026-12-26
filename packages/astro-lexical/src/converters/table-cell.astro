@@ -11,7 +11,6 @@ const { dir, node, style } = Astro.props;
 
 const { children, headerState } = node;
 
-// A header with nothing to render names nothing
 const isEmpty = children.every((child) => isBlankParagraph(child));
 const Tag = isEmpty || headerState === tableCellHeader.none ? 'td' : 'th';
 

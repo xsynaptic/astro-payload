@@ -10,7 +10,6 @@ export interface PayloadRichTextConfig<TContext = unknown> extends RichTextConfi
 	uploadSizes?: (image: { height: number; width: number }) => string;
 }
 
-// The core RichText accepts any config, so only the Payload RichText makes a missing resolver a type error
 export type PayloadRichTextProps<
 	T extends PayloadRichTextDefinitions = PayloadRichTextDefinitions,
 	TContext = unknown,

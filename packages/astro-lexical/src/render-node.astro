@@ -23,7 +23,6 @@ const props = {
 	style: computeNodeStyles(node),
 };
 
-// The parse has checked every child
 const children = Array.isArray(node.children)
 	? (node.children as ReadonlyArray<LexicalBaseNode>)
 	: undefined;

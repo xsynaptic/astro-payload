@@ -1,5 +1,5 @@
 import { fc, test as propertyTest } from '@fast-check/vitest';
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import { getCodeText } from '#converters/code.ts';
 import code from '#tests/fixtures/code.json' with { type: 'json' };
@@ -70,7 +70,6 @@ describe('code', () => {
 		expect(html).toBe('<pre><code>first line\n\tindented line</code></pre>');
 	});
 
-	// eslint-disable-next-line unicorn/no-null -- Lexical serializes an unset language as `null`
 	it.each([null, ''])('renders a block whose language is %j as bare code', async (language) => {
 		const { html, issues } = await renderCore([codeBlock(language)]);
 
@@ -93,7 +92,7 @@ describe('code', () => {
 	});
 
 	it('reads the text of a block with its tabs and line breaks', () => {
-		if (!withLanguage) throw new Error('fixture has no code block');
+		assert(withLanguage, 'fixture has no code block');
 
 		expect(getCodeText(withLanguage)).toBe("function greet() {\n\treturn '<hello>';\n}");
 	});

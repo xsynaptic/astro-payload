@@ -11,3 +11,7 @@ allowBuilds:
   esbuild: true
   lefthook: true
   sharp: true
+
+permissions:
+  fallow:
+    skills: false

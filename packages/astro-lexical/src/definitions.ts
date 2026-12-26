@@ -38,7 +38,6 @@ export type LiteralOf<TSchema> =
 
 type NodeSchema = z.ZodObject<Record<string, z.ZodType> & { type: z.ZodLiteral<string> }>;
 
-// A tag declared beside the schema compiles even when the two disagree
 export function defineNode<TSchema extends NodeSchema>(
 	schema: TSchema,
 ): LexicalNodeDefinition<LiteralOf<TSchema['shape']['type']>, TSchema> {
@@ -67,14 +66,13 @@ export const coreNodes = [
 	defineNode(LexicalTableCellNodeSchema),
 ] as const;
 
-// No upload, relationship or block nodes; those belong to the Payload preset and the app
 export type LexicalNode = z.infer<(typeof coreNodes)[number]['schema']>;
 
 // Type only, and unexported, so only a parse (or a deliberate cast) produces branded data
 declare const richTextBrand: unique symbol;
 
 // `defaults` take an optional converter override; `nodes`, `blocks` and `inlineBlocks` each need one
-export interface RichTextKeys {
+interface RichTextKeys {
 	blocks: string;
 	defaults: string;
 	inlineBlocks: string;
@@ -82,7 +80,7 @@ export interface RichTextKeys {
 }
 
 // Payload's text and link nodes differ from upstream's, so data parsed for one renders wrongly through the other
-export type RichTextVariant = 'core' | 'payload';
+type RichTextVariant = 'core' | 'payload';
 
 export interface RichTextDefinitions<
 	TVariant extends RichTextVariant = RichTextVariant,
@@ -94,11 +92,10 @@ export interface RichTextDefinitions<
 
 export type CoreRichTextDefinitions = RichTextDefinitions<'core'>;
 
-export interface ParsedRootNode extends Omit<LexicalRootNode, 'children'> {
+interface ParsedRootNode extends Omit<LexicalRootNode, 'children'> {
 	children: Array<LexicalBaseNode>;
 }
 
-// The brand is the definitions' type, so a renderer infers its converter map from the data alone
 export interface ParsedEditorState<T extends RichTextDefinitions = RichTextDefinitions> {
 	readonly [richTextBrand]: T;
 	root: ParsedRootNode;

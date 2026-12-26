@@ -138,7 +138,6 @@ describe('definePayloadRichText', () => {
 			fields: { caption: 'A synthetic caption' },
 			relationTo: 'media',
 			type: 'upload',
-			// eslint-disable-next-line unicorn/no-null -- Payload writes `null` for a deleted or unpublished target
 			value: null,
 			version: 3,
 		};

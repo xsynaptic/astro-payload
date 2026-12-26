@@ -75,7 +75,6 @@ type StaleKeys<TSchema extends z.ZodType, TSerialized> = Exclude<
 	keyof TSerialized
 >;
 
-// Pinned both ways: the schema accepts what upstream writes, and narrows it without inventing keys
 interface PinFailures<TSchema extends z.ZodType, TSerialized> {
 	outrunsUpstream: [z.output<TSchema>] extends [Loosened<TSerialized>] ? never : true;
 	rejectsUpstream: [TSerialized] extends [z.input<TSchema>] ? never : true;
@@ -88,7 +87,6 @@ interface Pinned {
 	staleKeys: never;
 }
 
-// Upstream types every node `type` as `string`; the schema narrows it to its own literal
 type Typed<TSerialized, TType extends string> = Omit<TSerialized, 'type'> & { type: TType };
 
 describe('core schemas match upstream lexical', () => {
@@ -198,7 +196,6 @@ describe('Payload preset schemas match @payloadcms/richtext-lexical', () => {
 		> = Omit<TSerialized, 'value'> & { value: null | TDoc };
 
 		expectTypeOf<
-			// Payload types the populated document as an opaque `JsonObject`, so its shape comes from the document pin
 			PinFailures<typeof PayloadUploadNodeSchema, Populated<SerializedUploadNode, UploadDoc>>
 		>().toEqualTypeOf<Pinned>();
 		expectTypeOf<

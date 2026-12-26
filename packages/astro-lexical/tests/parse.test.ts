@@ -66,7 +66,6 @@ describe('parseRichText', () => {
 		const cell = {
 			...element,
 			children: [paragraph(text('Cell'))],
-			// eslint-disable-next-line unicorn/no-null -- Payload saves a cleared span as `null`
 			colSpan: null,
 			headerState: 7,
 			rowSpan: 0,
@@ -110,7 +109,6 @@ describe('parseRichText', () => {
 			...element,
 			children: [
 				{ ...element, children: [text('Kept')], type: 'listitem' },
-				// eslint-disable-next-line unicorn/no-null -- Lexical serializes an unset direction as `null`
 				{ children: [text('Dropped')], direction: null, format: '', indent: 0, type: 'listitem' },
 			],
 			listType: 'bullet',
@@ -201,7 +199,6 @@ describe('parseRichText', () => {
 	});
 
 	it.each([
-		// eslint-disable-next-line unicorn/no-null -- an untouched editor field is stored as `null`
 		['null', null],
 		['undefined', undefined],
 	])('reads a %s field as no content rather than a malformed root', (_name, value) => {
@@ -285,7 +282,6 @@ describe('parseRichText with the Payload definitions', () => {
 	});
 
 	it('reports nothing for a target Payload populated as null', () => {
-		// eslint-disable-next-line unicorn/no-null -- Payload writes `null` for a deleted or unpublished target
 		const missing = depthOne.root.children.map((node) => ({ ...node, value: null }));
 
 		expect(parseRichText(payloadRichText, editorState(missing)).issues).toEqual([]);

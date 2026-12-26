@@ -19,7 +19,6 @@ export default getConfig([
 		},
 	},
 	{
-		// Code complexity rules promoting higher quality agentic coding output
 		rules: {
 			complexity: ['warn', { max: 16, variant: 'modified' }],
 			'max-depth': ['warn', 4],
